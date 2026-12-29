@@ -1,0 +1,221 @@
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+
+/* ───────────────────────── Tokens ─────────────────────────
+   Obsidian Matte (default) and Alabaster ceramic. Accents are used sparingly:
+   signal cyan = median/active, amber = hardware levers & detents,
+   emerald = positive drift, crimson = insolvency & tail risk. */
+
+:root,
+[data-theme='obsidian'] {
+  color-scheme: dark;
+  --base: #09090b;
+  --elev: #111114;
+  --glass: rgb(24 24 28 / 0.74);
+  --glass-solid: #18181c;
+  --well: #0c0c0e;
+  --line: rgb(255 255 255 / 0.07);
+  --line-strong: rgb(255 255 255 / 0.13);
+  --spec: rgb(255 255 255 / 0.08);
+  --ink: #ededef;
+  --ink-2: #a1a1aa;
+  --ink-3: #8a8a94;
+  --signal: #3ee6f2;
+  --signal-dim: rgb(62 230 242 / 0.16);
+  --amber: #ff9f1c;
+  --amber-dim: rgb(255 159 28 / 0.16);
+  --emerald: #34d399;
+  --crimson: #ff4d5e;
+  --crimson-dim: rgb(255 77 94 / 0.14);
+  --shadow-1: 0 1px 0 0 var(--spec) inset, 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px -12px rgb(0 0 0 / 0.7);
+  --shadow-2: 0 1px 0 0 var(--spec) inset, 0 2px 6px rgb(0 0 0 / 0.45), 0 24px 60px -24px rgb(0 0 0 / 0.85);
+  --knob: linear-gradient(180deg, #3a3a40 0%, #232327 48%, #1a1a1e 100%);
+  --knob-edge: rgb(255 255 255 / 0.16);
+  --grid: rgb(255 255 255 / 0.05);
+}
+
+[data-theme='alabaster'] {
+  color-scheme: light;
+  --base: #f4f3ef;
+  --elev: #ffffff;
+  --glass: rgb(255 255 255 / 0.8);
+  --glass-solid: #ffffff;
+  --well: #ecebe6;
+  --line: rgb(20 20 22 / 0.09);
+  --line-strong: rgb(20 20 22 / 0.16);
+  --spec: rgb(255 255 255 / 0.9);
+  --ink: #161618;
+  --ink-2: #4f4f56;
+  --ink-3: #6b6b73;
+  --signal: #0a8597;
+  --signal-dim: rgb(10 133 151 / 0.12);
+  --amber: #d8401a;
+  --amber-dim: rgb(216 64 26 / 0.12);
+  --emerald: #0f7a56;
+  --crimson: #c8233a;
+  --crimson-dim: rgb(200 35 58 / 0.1);
+  --shadow-1: 0 1px 0 0 var(--spec) inset, 0 1px 2px rgb(30 25 15 / 0.08), 0 10px 24px -14px rgb(30 25 15 / 0.22);
+  --shadow-2: 0 1px 0 0 var(--spec) inset, 0 2px 6px rgb(30 25 15 / 0.08), 0 28px 60px -28px rgb(30 25 15 / 0.32);
+  --knob: linear-gradient(180deg, #ffffff 0%, #eeede8 55%, #e2e1db 100%);
+  --knob-edge: rgb(20 20 22 / 0.18);
+  --grid: rgb(20 20 22 / 0.06);
+}
+
+@theme inline {
+  --color-base: var(--base);
+  --color-elev: var(--elev);
+  --color-glass: var(--glass);
+  --color-well: var(--well);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-signal: var(--signal);
+  --color-amber: var(--amber);
+  --color-emerald: var(--emerald);
+  --color-crimson: var(--crimson);
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+::selection {
+  background: var(--signal-dim);
+}
+
+.fig {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: 'tnum', 'zero';
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Hairline glass slab with a directional specular top edge. */
+.slab {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.slab-raised {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+.well {
+  background: var(--well);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+[data-theme='alabaster'] .well {
+  box-shadow: inset 0 1px 2px rgb(30 25 15 / 0.08);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--line);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--line);
+}
+
+.scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* Fine engraved grid for canvases. */
+.engraved {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Animated directional conduits (Causal). */
+@keyframes conduit-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.conduit-pulse {
+  stroke-dasharray: 3 9;
+  animation: conduit-flow var(--flow-speed, 1.6s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ───────────────────────── Print (executive report) ───────────────────────── */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body {
+    overflow: visible;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  #root > *:not(.print-root) {
+    display: none !important;
+  }
+  .print-root {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
